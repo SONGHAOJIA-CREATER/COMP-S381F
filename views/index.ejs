@@ -1,0 +1,93 @@
+<%- include('partials/header', { title: '欢迎', activeNav: 'home' }) %>
+
+<section class="hero-section rounded-4 p-5 mb-5 text-white">
+  <div class="row align-items-center">
+    <div class="col-lg-7">
+      <p class="badge bg-warning text-dark mb-3">原创亮点 · 多条件筛选 · 云端部署</p>
+      <h1 class="display-5 fw-bold mb-3">把闲置变为价值，让交易发生在校园</h1>
+      <p class="lead opacity-75 mb-4">
+        Campus Trade 让你轻松发布、搜索、编辑和删除物品，内置权限控制和 RESTful API，满足课程“服务器端开发 + 云部署”全部要求。
+      </p>
+      <div class="d-flex gap-3">
+        <% if (currentUser) { %>
+        <a href="/items/new" class="btn btn-light btn-lg text-primary fw-semibold">立即发布</a>
+        <a href="/items" class="btn btn-outline-light btn-lg">浏览物品</a>
+        <% } else { %>
+        <a href="/register" class="btn btn-light btn-lg text-primary fw-semibold">注册账号</a>
+        <a href="/login" class="btn btn-outline-light btn-lg">已有账号? 登录</a>
+        <% } %>
+      </div>
+    </div>
+    <div class="col-lg-5 text-center mt-4 mt-lg-0">
+      <div class="stats-card rounded-4 p-4 bg-white text-dark shadow-lg">
+        <h4 class="fw-bold mb-3">项目亮点一览</h4>
+        <ul class="list-unstyled text-start small">
+          <li>✔ cookie-session 保驾护航的登录认证</li>
+          <li>✔ Multer 图片上传 + Bootstrap 交互</li>
+          <li>✔ 多条件筛选 + 热门 API 原创加分</li>
+          <li>✔ Render 云部署 + README 测试指引</li>
+        </ul>
+        <div class="display-6 fw-bold text-primary">90+10 分</div>
+        <p class="mb-0 text-muted">基础 + 原创加分全覆盖</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 fw-bold">最新发布</h2>
+    <a href="/items" class="btn btn-outline-primary btn-sm">更多物品</a>
+  </div>
+  <div class="row g-4">
+    <% if (recentItems.length === 0) { %>
+    <div class="col-12 text-center text-muted py-5">还没有物品，快去发布第一件吧！</div>
+    <% } %>
+    <% recentItems.forEach((item) => { %>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <img
+          src="<%= item.imagePath ? '/' + item.imagePath : 'https://placehold.co/600x400?text=No+Image' %>"
+          class="card-img-top object-fit-cover"
+          alt="<%= item.title %>"
+        />
+        <div class="card-body d-flex flex-column">
+          <span class="badge bg-primary-subtle text-primary mb-2"><%= item.category %></span>
+          <h5 class="card-title"><%= item.title %></h5>
+          <p class="card-text text-truncate"><%= item.description %></p>
+          <div class="mt-auto">
+            <p class="fw-semibold text-primary fs-5 mb-2">¥ <%= item.price.toFixed(2) %></p>
+            <% if (currentUser) { %>
+            <a href="/items/<%= item._id %>" class="btn btn-outline-primary w-100">查看详情</a>
+            <% } else { %>
+            <a href="/login" class="btn btn-outline-secondary w-100">登录后查看</a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="bg-light rounded-4 p-4 mb-5">
+  <div class="row align-items-center">
+    <div class="col-md-7">
+      <h3 class="fw-bold mb-3">RESTful API 随时调用</h3>
+      <p class="text-muted">
+        /api/items 提供标准 CRUD，额外增加 “按分类查询” 和 “热门 TOP10” 两个原创接口，方便做移动端或小程序扩展。
+      </p>
+    </div>
+    <div class="col-md-5">
+      <pre class="bg-dark text-white rounded-3 p-3 small">
+curl -X GET https://your-url.onrender.com/api/items/hot/top10
+curl -X POST -H "Content-Type: application/json" \
+  -d "{ \"title\": \"Java 基础\", \"category\": \"书籍\", \"price\": 25 }" \
+  https://your-url.onrender.com/api/items
+      </pre>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+

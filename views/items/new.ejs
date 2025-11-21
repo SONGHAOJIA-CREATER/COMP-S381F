@@ -1,0 +1,76 @@
+<%- include('../partials/header', { title: '发布物品', activeNav: 'new' }) %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 fw-bold mb-4">发布闲置物品</h1>
+        <form action="/items" method="POST" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">标题</label>
+            <input
+              type="text"
+              name="title"
+              value="<%= formData.title || '' %>"
+              class="form-control <%= errors.find(e => e.field === 'title') ? 'is-invalid' : '' %>"
+            />
+            <% const titleErr = errors.find(e => e.field === 'title'); if (titleErr) { %>
+            <div class="invalid-feedback"><%= titleErr.message %></div>
+            <% } %>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">分类</label>
+              <select name="category" class="form-select <%= errors.find(e => e.field === 'category') ? 'is-invalid' : '' %>">
+                <option value="">请选择</option>
+                <% categories.forEach((cat) => { %>
+                <option value="<%= cat %>" <%= formData.category === cat ? 'selected' : '' %>><%= cat %></option>
+                <% }) %>
+              </select>
+              <% const categoryErr = errors.find(e => e.field === 'category'); if (categoryErr) { %>
+              <div class="invalid-feedback"><%= categoryErr.message %></div>
+              <% } %>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">价格 (¥)</label>
+              <input
+                type="number"
+                min="0"
+                step="0.5"
+                name="price"
+                value="<%= formData.price || '' %>"
+                class="form-control <%= errors.find(e => e.field === 'price') ? 'is-invalid' : '' %>"
+              />
+              <% const priceErr = errors.find(e => e.field === 'price'); if (priceErr) { %>
+              <div class="invalid-feedback"><%= priceErr.message %></div>
+              <% } %>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">物品描述</label>
+            <textarea
+              name="description"
+              rows="4"
+              class="form-control <%= errors.find(e => e.field === 'description') ? 'is-invalid' : '' %>"
+            ><%= formData.description || '' %></textarea>
+            <% const descErr = errors.find(e => e.field === 'description'); if (descErr) { %>
+            <div class="invalid-feedback"><%= descErr.message %></div>
+            <% } %>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">上传图片</label>
+            <input type="file" name="image" class="form-control" accept="image/*" />
+            <small class="text-muted">支持 jpg/png，大小建议 &lt; 2MB。</small>
+          </div>
+          <div class="d-flex justify-content-between">
+            <a href="/items" class="btn btn-outline-secondary">取消</a>
+            <button class="btn btn-primary">发布</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+

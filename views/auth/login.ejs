@@ -1,0 +1,45 @@
+<%- include('../partials/header', { title: '登录', activeNav: 'login' }) %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold text-center mb-4">登录校园二手集市</h2>
+        <form method="POST" action="/login">
+          <div class="mb-3">
+            <label class="form-label">用户名</label>
+            <input
+              type="text"
+              name="username"
+              value="<%= formData.username || '' %>"
+              class="form-control <%= errors.find(e => e.field === 'username') ? 'is-invalid' : '' %>"
+              required
+            />
+            <% const usernameError = errors.find(e => e.field === 'username'); if (usernameError) { %>
+            <div class="invalid-feedback"><%= usernameError.message %></div>
+            <% } %>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">密码</label>
+            <input
+              type="password"
+              name="password"
+              class="form-control <%= errors.find(e => e.field === 'password') ? 'is-invalid' : '' %>"
+              required
+            />
+            <% const passwordError = errors.find(e => e.field === 'password'); if (passwordError) { %>
+            <div class="invalid-feedback"><%= passwordError.message %></div>
+            <% } %>
+          </div>
+          <button class="btn btn-primary w-100">登录</button>
+        </form>
+        <p class="text-center mt-3 small">
+          还没有账号？ <a href="/register">立即注册</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+
